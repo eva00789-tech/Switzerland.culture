@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Швейцария - страна комфорта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e6f2ff 0%, #f0f8ff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-attachment: fixed;
+        }
+        
+        .header {
+            background: linear-gradient(rgba(0, 82, 165, 0.9), rgba(255, 0, 0, 0.9));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #ffcc00;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #d52b1e;
+            border-bottom: 3px solid #ffcc00;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .images img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #0052a5;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .images img:hover {
+            transform: scale(1.05);
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            border-left: 5px solid #0052a5;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "•";
+            color: #d52b1e;
+            font-size: 24px;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+        
+        .toc a {
+            color: #0052a5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            display: inline-block;
+        }
+        
+        .toc a:hover {
+            color: #d52b1e;
+            text-decoration: underline;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        b {
+            color: #0052a5;
+        }
+        
+        section img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+        }
+        
+        a {
+            color: #d52b1e;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #0052a5;
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #0052a5 0%, #d52b1e 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 5px solid #ffcc00;
+        }
+        
+        footer h3 {
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header p {
+                font-size: 1.2rem;
+            }
+            
+            .images {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .images img {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .section-title:before {
+            content: "🏔️";
+            font-size: 24px;
+        }
+        
+        #2dst .section-title:before {
+            content: "🏛️";
+        }
+        
+        #3den .section-title:before {
+            content: "💰";
+        }
+        
+        #4raz .section-title:before {
+            content: "🎿";
+        }
+        
+        /* Анимация появления */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1><b>Швейцария</b></h1>
+        <p><b>Место, где чувствуешь комфорт</b></p>
+    </header>
+    
+    <main class="content">
+        <section class="intro">
+            <h2 class="section-title">Природа Швейцарии: пейзажи, ландшафты, красивые места</h2>
+            <p>
+                Природа Швейцарии специфична своим многообразием, разместившимся на довольно небольшой территории. 
+                Столь разные пейзажи и ландшафты возникли благодаря высоким горам — Швейцарским Альпам.
+            </p>
+            
+            <div class="images">
+                <img src="S.jpg" alt="Швейцарские Альпы" title="Величественные Швейцарские Альпы">
+                <img src="P.jpg" alt="Озёра Швейцарии" title="Кристально чистые озёра Швейцарии">
+                <img src="H.jpg" alt="Реки Швейцарии" title="Бурные горные реки Швейцарии">
+            </div>
+        </section>
+        
+        <section class="toc">
+            <h2>Оглавление</h2>
+            <ul>
+                <li><a href='#1pgd'>Глава 1. Погода и климат</a></li>
+                <li><a href='#2dst'>Глава 2. Достопримечательности</a></li>
+                <li><a href='#3den'>Глава 3. Валюта</a></li>
+                <li><a href='#4raz'>Глава 4. Развлечения</a></li>
+            </ul>
+        </section>
+        
+        <section id="1pgd">
+            <h2 class="section-title">Погода и климат</h2>
+            <p>
+                Климат умеренный, характерная особенность – сильные южные и северные ветры, вызывающие резкие перепады атмосферного давления. 
+                Средняя температура января – 1,5 °C, июля + 17 °C. Значительное влияние на климат страны оказывают горы. 
+                Реки и озера Швейцарии содержат 6 % от запасов пресной воды в Европе.
+            </p>
+            <img src="f.jpg" alt="Климатическая карта Швейцарии" title="Климатические зоны Швейцарии">
+        </section>
+        
+        <section id="2dst">
+            <h2 class="section-title">Достопримечательности</h2>
+            <p>
+                <b>Женевское озеро.</b> 
+                Крупнейшее озеро в <a title="Альпы — сложная система хребтов и массивов, протянувшаяся выпуклой дугой к северо-западу от Лигурийского моря до Среднедунайской низменности. 
+                Альпы располагаются на территории восьми стран: Франции, Монако, Италии, Швейцарии, Германии, Австрии, Лихтенштейна и Словении." 
+                href="https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D1%8C%D0%BF%D1%8B">Альпах</a> и второе по величине озеро Центральной Европы. 
+                Расположено в границах Швейцарии и Франции.
+            </p>
+            <p>
+                <b>Фирвальдштетское озеро.</b> 
+                Окружено горами и зелёными ландшафтами, привлекает любителей природы и активного отдыха.
+            </p>
+            <img src="e.jpg" alt="Достопримечательности Швейцарии" title="Женевское озеро">
+        </section>
+        
+        <section id="3den">
+            <h2 class="section-title">Валюта</h2>
+            <p>
+                <b>Швейцарский франк</b> — официальная валюта Швейцарии и Лихтенштейна. 
+                Также франк — законное платёжное средство в итальянском эксклаве Кампионе-д'Италия и в немецком эксклаве Бюзинген-ам-Хохрайн.
+            </p>
+            <img src="d.jpg" alt="Швейцарский франк" title="Швейцарские банкноты и монеты">
+        </section>
+        
+        <section id="4raz">
+            <h2 class="section-title">Развлечения</h2>
+            <p>
+                <b>Горнолыжный отдых.</b> 
+                В стране есть популярные курорты, где можно покататься на лыжах и сноубордах. 
+                Некоторые из них находятся в кантонах Вале, Ури, Берн и Граубюнден.
+            </p>
+            <p>
+                <b>Пешие прогулки.</b> 
+                Можно отправиться в путешествие по долине Энгадина или вдоль притоков реки Инн. 
+                В летние месяцы в долине можно увидеть диких швейцарских животных, таких как олени, горные козлы и сурки.
+            </p>
+            <p>
+                <b>Рафтинг.</b>
+                Для любителей активного отдыха есть варианты рафтинга по альпийским рекам. 
+                Например, можно сплавиться на надувных плотах по участку Скуоль или ущелью Гиарсун.
+            </p>
+            <p>
+                <b>Панорамные поезда.</b> 
+                В Швейцарии есть уникальные железнодорожные маршруты, где можно насладиться панорамным видом на пейзажи.
+                Один из таких маршрутов — «Бернина Экспресс».
+            </p>
+            <img src="l.jpg" alt="Развлечения в Швейцарии" title="Активный отдых в Альпах">
+        </section>
+    </main>
+    
+    <footer>
+        <h3>Выполнила студентка группы ИСПб-023,<br>
+        Борисович Ева</h3>
+    </footer>
+</body>
+</html> 
